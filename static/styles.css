@@ -1,0 +1,1762 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background-color: #f5f8fa;
+    color: #14171a;
+}
+
+/* ---- NAVBAR ---- */
+.navbar {
+    background-color: #1da1f2;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar h1 {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.navbar button {
+    background-color: white;
+    color: #1da1f2;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.navbar button:hover {
+    background-color: #e8f5fe;
+}
+
+/* ---- LOGIN BOX ---- */
+.login-container {
+    max-width: 400px;
+    margin: 80px auto;
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.login-container h2 {
+    color: #1da1f2;
+    margin-bottom: 24px;
+    font-size: 24px;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccd6dd;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.login-container input:focus {
+    border-color: #1da1f2;
+}
+
+.login-container .btn-login {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: #1da1f2;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0d8bd9;
+}
+
+.btn-secondary {
+    background-color: white;
+    color: #1da1f2;
+    border: 1px solid #1da1f2 !important;
+}
+
+.btn-secondary:hover {
+    background-color: #e8f5fe;
+}
+
+/* ---- MAIN LAYOUT ---- */
+.main-container {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+/* ---- USER INFO ---- */
+.user-info {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid #e1e8ed;
+    font-size: 14px;
+    color: #657786;
+}
+
+.user-info span {
+    color: #1da1f2;
+    font-weight: bold;
+}
+
+/* ---- TWEET FORM ---- */
+.tweet-form {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid #e1e8ed;
+}
+
+.tweet-form h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #14171a;
+}
+
+.tweet-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd6dd;
+    border-radius: 8px;
+    font-size: 15px;
+    resize: none;
+    font-family: inherit;
+    outline: none;
+}
+
+.tweet-form textarea:focus {
+    border-color: #1da1f2;
+}
+
+.tweet-form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.char-count {
+    font-size: 13px;
+    color: #657786;
+}
+
+.char-count.warning {
+    color: #e0245e;
+}
+
+.tweet-form button {
+    background-color: #1da1f2;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tweet-form button:hover {
+    background-color: #0d8bd9;
+}
+
+/* ---- TWEETS LIST ---- */
+.tweets-section h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #14171a;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e1e8ed;
+}
+
+.tweet-card {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid #e1e8ed;
+    transition: background 0.2s;
+}
+
+.tweet-card:hover {
+    background-color: #f5f8fa;
+}
+
+.tweet-card .tweet-content {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+    color: #14171a;
+}
+
+.tweet-card .tweet-meta {
+    font-size: 13px;
+    color: #657786;
+}
+
+.no-tweets {
+    text-align: center;
+    color: #657786;
+    padding: 40px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e1e8ed;
+}
+
+/* ---- SET USERNAME PAGE ---- */
+.username-container {
+    max-width: 400px;
+    margin: 80px auto;
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.username-container h2 {
+    color: #1da1f2;
+    margin-bottom: 8px;
+}
+
+.username-container p {
+    color: #657786;
+    margin-bottom: 24px;
+    font-size: 14px;
+}
+
+.username-container input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccd6dd;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.username-container input:focus {
+    border-color: #1da1f2;
+}
+
+.username-container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    background-color: #1da1f2;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.username-container button:hover {
+    background-color: #0d8bd9;
+}
+
+.error-message {
+    background-color: #fde8ef;
+    color: #e0245e;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+/* ---- NAVBAR LINKS ---- */
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: background 0.2s;
+}
+
+.nav-link:hover {
+    background-color: rgba(255,255,255,0.2);
+}
+
+/* ---- PROFILE PICS ---- */
+.profile-pic-small {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-pic-placeholder-small {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #ccd6dd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.profile-pic-large {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #1da1f2;
+}
+
+.profile-pic-placeholder-large {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #ccd6dd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    border: 3px solid #1da1f2;
+}
+
+/* ---- PROFILE HEADER ---- */
+.profile-header {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid #e1e8ed;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-info h2 {
+    font-size: 20px;
+    color: #14171a;
+}
+
+.profile-bio {
+    font-size: 14px;
+    color: #657786;
+    margin-top: 4px;
+}
+
+/* ---- FOLLOW BUTTONS ---- */
+.follow-btn {
+    background-color: #1da1f2;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.follow-btn:hover {
+    background-color: #0d8bd9;
+}
+
+.unfollow-btn {
+    background-color: white;
+    color: #e0245e;
+    border: 1px solid #e0245e;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.unfollow-btn:hover {
+    background-color: #fde8ef;
+}
+
+/* ---- SEARCH TABS ---- */
+.search-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.search-tab {
+    padding: 8px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    color: #1da1f2;
+    border: 1px solid #1da1f2;
+    transition: all 0.2s;
+}
+
+.search-tab.active {
+    background-color: #1da1f2;
+    color: white;
+}
+
+.search-tab:hover {
+    background-color: #e8f5fe;
+}
+
+.search-tab.active:hover {
+    background-color: #0d8bd9;
+}
+/* ---- EDIT BUTTON ---- */
+.edit-btn {
+    background-color: #f5f8fa;
+    color: #1da1f2;
+    border: 1px solid #1da1f2;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.edit-btn:hover {
+    background-color: #e8f5fe;
+}
+/* ---- DELETE BUTTON ---- */
+.delete-btn {
+    background-color: white;
+    color: #e0245e;
+    border: 1px solid #e0245e;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: #fde8ef;
+}
+
+/* ---- RETWEET BUTTON ---- */
+.retweet-btn {
+    background-color: white;
+    color: #17bf63;
+    border: 1px solid #17bf63;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.retweet-btn:hover {
+    background-color: #e6f9ef;
+}
+
+/* ---- TWEET IMAGE ---- */
+.tweet-image {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 10px;
+    margin-bottom: 8px;
+}
+/* =============================================
+   TWITTER CLONE - COMPLETE STYLES
+   ============================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f7f9fa;
+    color: #14171a;
+    font-size: 15px;
+}
+
+/* =============================================
+   NAVBAR
+   ============================================= */
+.navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e1e8ed;
+    padding: 0 24px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.navbar-logo {
+    font-size: 24px;
+}
+
+.navbar-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1da1f2;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #14171a;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 24px;
+    transition: background 0.2s;
+}
+
+.nav-link:hover, .nav-link.active {
+    background-color: #e8f5fe;
+    color: #1da1f2;
+}
+
+.nav-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.btn-signout {
+    background-color: transparent;
+    color: #e0245e;
+    border: 1px solid #e0245e;
+    padding: 7px 16px;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-signout:hover {
+    background-color: #fde8ef;
+}
+
+/* =============================================
+   AUTH PAGE
+   ============================================= */
+.auth-page {
+    display: flex;
+    min-height: calc(100vh - 56px);
+}
+
+.auth-left {
+    flex: 1;
+    background: linear-gradient(135deg, #1da1f2 0%, #0d8bd9 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.auth-hero {
+    color: white;
+    text-align: center;
+}
+
+.auth-hero-icon {
+    font-size: 80px;
+    display: block;
+    margin-bottom: 24px;
+}
+
+.auth-hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.auth-hero h2 {
+    font-size: 24px;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+.auth-right {
+    width: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: white;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 360px;
+}
+
+.auth-card h3 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 28px;
+    color: #14171a;
+}
+
+.auth-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #ccd6dd;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 12px;
+    outline: none;
+    transition: border 0.2s;
+}
+
+.auth-input:focus {
+    border-color: #1da1f2;
+    box-shadow: 0 0 0 3px rgba(29,161,242,0.15);
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 24px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+}
+
+.auth-btn-primary {
+    background-color: #1da1f2;
+    color: white;
+}
+
+.auth-btn-primary:hover {
+    background-color: #0d8bd9;
+}
+
+.auth-btn-secondary {
+    background-color: white;
+    color: #1da1f2;
+    border: 1px solid #1da1f2 !important;
+}
+
+.auth-btn-secondary:hover {
+    background-color: #e8f5fe;
+}
+
+.auth-divider {
+    text-align: center;
+    margin: 16px 0;
+    position: relative;
+    color: #657786;
+    font-size: 13px;
+}
+
+.auth-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #e1e8ed;
+    z-index: 0;
+}
+
+.auth-divider span {
+    background: white;
+    padding: 0 12px;
+    position: relative;
+    z-index: 1;
+}
+
+/* =============================================
+   APP LAYOUT (3 columns)
+   ============================================= */
+.app-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 280px 1fr 300px;
+    gap: 24px;
+    padding: 24px 16px;
+    align-items: start;
+}
+
+/* =============================================
+   LEFT SIDEBAR
+   ============================================= */
+.sidebar-left {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e1e8ed;
+    overflow: hidden;
+    position: sticky;
+    top: 76px;
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    border-bottom: 1px solid #e1e8ed;
+    background: linear-gradient(135deg, #f0f9ff, #ffffff);
+}
+
+.sidebar-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #1da1f2;
+}
+
+.sidebar-avatar-placeholder {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #e1e8ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    border: 2px solid #1da1f2;
+}
+
+.sidebar-username {
+    font-weight: 700;
+    color: #1da1f2;
+    font-size: 14px;
+}
+
+.sidebar-email {
+    font-size: 12px;
+    color: #657786;
+    margin-top: 2px;
+}
+
+.sidebar-nav {
+    padding: 8px 0;
+}
+
+.sidebar-link {
+    display: block;
+    padding: 12px 20px;
+    color: #14171a;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.sidebar-link:hover, .sidebar-link.active {
+    background-color: #f0f9ff;
+    color: #1da1f2;
+}
+
+.sidebar-upload {
+    padding: 16px 20px;
+    border-top: 1px solid #e1e8ed;
+    background: #fafafa;
+}
+
+.sidebar-upload-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #657786;
+    margin-bottom: 10px;
+}
+
+.file-input {
+    font-size: 13px;
+    color: #657786;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.btn-upload {
+    width: 100%;
+    padding: 8px;
+    background-color: #1da1f2;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-upload:hover {
+    background-color: #0d8bd9;
+}
+
+/* =============================================
+   MAIN FEED
+   ============================================= */
+.main-feed {
+    min-width: 0;
+}
+
+/* =============================================
+   TWEET COMPOSER
+   ============================================= */
+.composer {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e1e8ed;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.composer-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.composer-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.composer-avatar-placeholder {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #e1e8ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.composer-header h3 {
+    font-size: 16px;
+    color: #657786;
+    font-weight: 400;
+}
+
+.composer-textarea {
+    width: 100%;
+    border: 1px solid #e1e8ed;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 16px;
+    resize: none;
+    font-family: inherit;
+    outline: none;
+    transition: border 0.2s;
+    color: #14171a;
+}
+
+.composer-textarea:focus {
+    border-color: #1da1f2;
+    box-shadow: 0 0 0 3px rgba(29,161,242,0.1);
+}
+
+.composer-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+.composer-attach {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.attach-label {
+    cursor: pointer;
+    color: #1da1f2;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: background 0.2s;
+}
+
+.attach-label:hover {
+    background-color: #e8f5fe;
+}
+
+.file-input-hidden {
+    display: none;
+}
+
+.image-name {
+    font-size: 12px;
+    color: #657786;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.composer-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.char-count {
+    font-size: 14px;
+    color: #657786;
+    font-weight: 500;
+    min-width: 30px;
+    text-align: center;
+}
+
+.btn-tweet {
+    background-color: #1da1f2;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 24px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-tweet:hover {
+    background-color: #0d8bd9;
+}
+
+/* =============================================
+   FEED DIVIDER
+   ============================================= */
+.feed-divider {
+    display: flex;
+    align-items: center;
+    margin: 16px 0;
+    color: #657786;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.feed-divider::before,
+.feed-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e1e8ed;
+}
+
+.feed-divider span {
+    padding: 0 12px;
+}
+
+/* =============================================
+   TWEET CARD
+   ============================================= */
+.tweet-card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e1e8ed;
+    padding: 0;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+}
+
+.tweet-card:hover {
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.retweet-banner {
+    background: #f0f9ff;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: #657786;
+    border-bottom: 1px solid #e8f5fe;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.retweet-icon {
+    color: #17bf63;
+}
+
+.retweet-by-link {
+    color: #1da1f2;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.retweet-by-link:hover {
+    text-decoration: underline;
+}
+
+.tweet-body {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+}
+
+.tweet-avatar-col {
+    flex-shrink: 0;
+}
+
+.tweet-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e1e8ed;
+    transition: border-color 0.2s;
+}
+
+.tweet-avatar:hover {
+    border-color: #1da1f2;
+}
+
+.tweet-avatar-placeholder {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #e1e8ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    border: 2px solid #e1e8ed;
+}
+
+.tweet-content-col {
+    flex: 1;
+    min-width: 0;
+}
+
+.tweet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.tweet-username {
+    font-weight: 700;
+    color: #14171a;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.tweet-username:hover {
+    color: #1da1f2;
+    text-decoration: underline;
+}
+
+.tweet-time {
+    font-size: 13px;
+    color: #657786;
+}
+
+.tweet-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #14171a;
+    margin-bottom: 10px;
+    word-wrap: break-word;
+}
+
+.tweet-image {
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #e1e8ed;
+}
+
+.tweet-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.action-btn {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+    background: transparent;
+}
+
+.action-edit {
+    color: #1da1f2;
+    border-color: #1da1f2;
+}
+
+.action-edit:hover {
+    background-color: #e8f5fe;
+}
+
+.action-delete {
+    color: #e0245e;
+    border-color: #e0245e;
+}
+
+.action-delete:hover {
+    background-color: #fde8ef;
+}
+
+.action-retweet {
+    color: #17bf63;
+    border-color: #17bf63;
+}
+
+.action-retweet:hover {
+    background-color: #e6f9ef;
+}
+
+/* =============================================
+   EMPTY FEED
+   ============================================= */
+.empty-feed {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e1e8ed;
+}
+
+.empty-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.empty-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #14171a;
+    margin-bottom: 8px;
+}
+
+.empty-sub {
+    font-size: 15px;
+    color: #657786;
+}
+
+/* =============================================
+   RIGHT SIDEBAR / WIDGETS
+   ============================================= */
+.sidebar-right {
+    position: sticky;
+    top: 76px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.widget {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e1e8ed;
+    padding: 16px;
+}
+
+.widget-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #14171a;
+    margin-bottom: 12px;
+}
+
+.widget-search-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #e1e8ed;
+    border-radius: 24px;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 8px;
+    transition: border 0.2s;
+}
+
+.widget-search-input:focus {
+    border-color: #1da1f2;
+}
+
+.widget-search-btn {
+    width: 100%;
+    padding: 9px;
+    background-color: #1da1f2;
+    color: white;
+    border: none;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.widget-search-btn:hover {
+    background-color: #0d8bd9;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f5f8fa;
+}
+
+.stat-row:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #657786;
+}
+
+.stat-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1da1f2;
+}
+
+/* =============================================
+   PROFILE PAGE
+   ============================================= */
+.profile-page {
+    max-width: 700px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.profile-banner {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e1e8ed;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.profile-banner-top {
+    height: 120px;
+    background: linear-gradient(135deg, #1da1f2, #0d8bd9);
+}
+
+.profile-banner-content {
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.profile-avatar-large {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    flex-shrink: 0;
+}
+
+.profile-avatar-large-placeholder {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #e1e8ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    border: 4px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    flex-shrink: 0;
+}
+
+.profile-details {
+    flex: 1;
+}
+
+.profile-name {
+    font-size: 22px;
+    font-weight: 800;
+    color: #14171a;
+    margin-bottom: 6px;
+}
+
+.profile-bio-text {
+    font-size: 15px;
+    color: #14171a;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.empty-bio {
+    color: #aab8c2 !important;
+}
+
+.profile-stats {
+    display: flex;
+    gap: 20px;
+}
+
+.profile-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profile-stat-num {
+    font-size: 18px;
+    font-weight: 800;
+    color: #14171a;
+}
+
+.profile-stat-label {
+    font-size: 12px;
+    color: #657786;
+}
+
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.btn-follow {
+    background-color: #1da1f2;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-follow:hover {
+    background-color: #0d8bd9;
+}
+
+.btn-unfollow {
+    background-color: white;
+    color: #e0245e;
+    border: 1px solid #e0245e;
+    padding: 10px 24px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-unfollow:hover {
+    background-color: #fde8ef;
+}
+
+.btn-edit-profile {
+    display: inline-block;
+    background-color: white;
+    color: #1da1f2;
+    border: 1px solid #1da1f2;
+    padding: 10px 24px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.btn-edit-profile:hover {
+    background-color: #e8f5fe;
+}
+
+.profile-tweets {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e1e8ed;
+    padding: 20px;
+}
+
+.profile-tweets-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #1da1f2;
+    color: #14171a;
+}
+
+.profile-tweets .tweet-card {
+    margin-bottom: 12px;
+}
+
+/* =============================================
+   SEARCH PAGE
+   ============================================= */
+.search-page {
+    max-width: 700px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.search-container {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e1e8ed;
+    padding: 24px;
+}
+
+.search-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #14171a;
+}
+
+.search-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e1e8ed;
+    padding-bottom: 12px;
+}
+
+.search-tab {
+    padding: 8px 24px;
+    border-radius: 24px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    color: #657786;
+    border: 1px solid #e1e8ed;
+    transition: all 0.2s;
+}
+
+.search-tab:hover {
+    border-color: #1da1f2;
+    color: #1da1f2;
+}
+
+.search-tab.active {
+    background-color: #1da1f2;
+    color: white;
+    border-color: #1da1f2;
+}
+
+.search-form {
+    margin-bottom: 20px;
+}
+
+.search-input-row {
+    display: flex;
+    gap: 10px;
+}
+
+.search-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid #e1e8ed;
+    border-radius: 24px;
+    font-size: 15px;
+    outline: none;
+    transition: border 0.2s;
+}
+
+.search-input:focus {
+    border-color: #1da1f2;
+    box-shadow: 0 0 0 3px rgba(29,161,242,0.1);
+}
+
+.search-btn {
+    padding: 12px 24px;
+    background-color: #1da1f2;
+    color: white;
+    border: none;
+    border-radius: 24px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.search-btn:hover {
+    background-color: #0d8bd9;
+}
+
+.search-results {
+    margin-top: 16px;
+}
+
+.search-result-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #e1e8ed;
+    margin-bottom: 10px;
+    transition: background 0.2s;
+}
+
+.search-result-card:hover {
+    background-color: #f7f9fa;
+}
+
+.search-result-info {
+    flex: 1;
+}
+
+.search-result-username {
+    font-size: 15px;
+    color: #14171a;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.search-result-bio {
+    font-size: 13px;
+    color: #657786;
+}
+
+.btn-view-profile {
+    display: inline-block;
+    background-color: #1da1f2;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+
+.btn-view-profile:hover {
+    background-color: #0d8bd9;
+}
+
+/* =============================================
+   SET USERNAME + EDIT BIO + EDIT TWEET PAGES
+   ============================================= */
+.username-container,
+.edit-container {
+    max-width: 480px;
+    margin: 60px auto;
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e1e8ed;
+    padding: 40px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.username-container h2,
+.edit-container h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #14171a;
+    margin-bottom: 8px;
+}
+
+.username-container p,
+.edit-container p {
+    color: #657786;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #e1e8ed;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 12px;
+    transition: border 0.2s;
+    font-family: inherit;
+}
+
+.form-input:focus {
+    border-color: #1da1f2;
+    box-shadow: 0 0 0 3px rgba(29,161,242,0.1);
+}
+
+.form-textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #e1e8ed;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    resize: none;
+    font-family: inherit;
+    margin-bottom: 12px;
+    transition: border 0.2s;
+}
+
+.form-textarea:focus {
+    border-color: #1da1f2;
+    box-shadow: 0 0 0 3px rgba(29,161,242,0.1);
+}
+
+.form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.btn-save {
+    background-color: #1da1f2;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 24px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-save:hover {
+    background-color: #0d8bd9;
+}
+
+.btn-cancel {
+    color: #657786;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 24px;
+    border: 1px solid #e1e8ed;
+    transition: all 0.2s;
+}
+
+.btn-cancel:hover {
+    background-color: #f7f9fa;
+}
+
+.error-message {
+    background-color: #fde8ef;
+    color: #e0245e;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    border-left: 4px solid #e0245e;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 1024px) {
+    .app-layout {
+        grid-template-columns: 240px 1fr;
+    }
+    .sidebar-right {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-layout {
+        grid-template-columns: 1fr;
+    }
+    .sidebar-left {
+        position: static;
+    }
+    .auth-left {
+        display: none;
+    }
+    .auth-right {
+        width: 100%;
+    }
+    .profile-banner-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .profile-stats {
+        justify-content: center;
+    }
+}

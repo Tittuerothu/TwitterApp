@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Set Username - TwitterClone</title>
+    <link type="text/css" href="{{ url_for('static', path='/styles.css') }}" rel="stylesheet"/>
+    <script type="module" src="{{ url_for('static', path='/firebase-login.js') }}"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <span class="navbar-logo"></span>
+            <span class="navbar-title">TwitterClone</span>
+        </div>
+        <button id="sign-out" class="btn-signout">Sign Out</button>
+    </nav>
+
+    <div id="login-box" hidden="true">
+        <input type="email" id="email"/>
+        <input type="password" id="password"/>
+        <button id="login"></button>
+        <button id="sign-up"></button>
+    </div>
+
+    <div class="username-container">
+        <h2> Welcome!</h2>
+        <p>Choose a unique username to get started on TwitterClone</p>
+
+        {% if error_message %}
+            <div class="error-message">{{ error_message }}</div>
+        {% endif %}
+
+        <form action="/set-username" method="post">
+            <input
+                type="text"
+                name="username"
+                required
+                placeholder="Enter a unique username"
+                class="form-input"
+                autofocus
+            />
+            <button type="submit" class="btn-save" style="width:100%;">
+                Set Username →
+            </button>
+        </form>
+    </div>
+</body>
+</html>

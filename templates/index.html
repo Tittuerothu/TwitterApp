@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Twitter Clone</title>
+    <link type="text/css" href="{{ url_for('static', path='/styles.css') }}" rel="stylesheet"/>
+    <script type="module" src="{{ url_for('static', path='/firebase-login.js') }}"></script>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <span class="navbar-logo"></span>
+            <span class="navbar-title">TwitterClone</span>
+        </div>
+        {% if user_token %}
+        <div class="navbar-links">
+            <a href="/" class="nav-link active"> Home</a>
+            <a href="/search" class="nav-link"> Search</a>
+            <a href="/profile/{{ user_info['username'] }}" class="nav-link">
+                {% if user_info['profile_pic'] %}
+                    <img src="{{ user_info['profile_pic'] }}" class="nav-avatar"/>
+                {% else %}
+                    👤
+                {% endif %}
+                @{{ user_info['username'] }}
+            </a>
+            <button id="sign-out" class="btn-signout">Sign Out</button>
+        </div>
+        {% else %}
+            <button id="sign-out" hidden="true">Sign Out</button>
+        {% endif %}
+    </nav>
+
+    {% if not user_token %}
+    <!-- LOGIN PAGE -->
+    <div class="auth-page">
+        <div class="auth-left">
+            <div class="auth-hero">
+                <span class="auth-hero-icon"></span>
+                <h1>Happening now</h1>
+                <h2>Join TwitterClone today</h2>
+            </div>
+        </div>
+        <div class="auth-right">
+            <div class="auth-card">
+                <h3>Sign in to TwitterClone</h3>
+                <div id="login-box">
+                    <input type="email" id="email" placeholder="Email address" class="auth-input"/>
+                    <input type="password" id="password" placeholder="Password" class="auth-input"/>
+                    <button id="login" class="auth-btn auth-btn-primary">Log in</button>
+                    <div class="auth-divider"><span>or</span></div>
+                    <button id="sign-up" class="auth-btn auth-btn-secondary">Create account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <!-- MAIN APP -->
+    <div class="app-layout">
+
+        <!-- LEFT SIDEBAR -->
+        <div class="sidebar-left">
+            <div class="sidebar-user">
+                {% if user_info['profile_pic'] %}
+                    <img src="{{ user_info['profile_pic'] }}" class="sidebar-avatar"/>
+                {% else %}
+                    <div class="sidebar-avatar-placeholder">👤</div>
+                {% endif %}
+                <div>
+                    <p class="sidebar-username">@{{ user_info['username'] }}</p>
+                    <p class="sidebar-email">{{ user_token.email }}</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/" class="sidebar-link active">Home</a>
+                <a href="/search" class="sidebar-link">Search</a>
+                <a href="/profile/{{ user_info['username'] }}" class="sidebar-link">👤 Profile</a>
+                <a href="/edit-bio" class="sidebar-link">Edit Bio</a>
+            </nav>
+
+            <!-- Profile Picture Upload -->
+            <div class="sidebar-upload">
+                <p class="sidebar-upload-title">Update Photo</p>
+                <form action="/upload-profile-pic" method="post" enctype="multipart/form-data">
+                    <input type="file" name="file" accept=".jpg,.jpeg,.png" class="file-input" required/>
+                    <button type="submit" class="btn-upload">Upload</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- MAIN FEED -->
+        <div class="main-feed">
+
+            <!-- Tweet Composer -->
+            <div class="composer">
+                <div class="composer-header">
+                    {% if user_info['profile_pic'] %}
+                        <img src="{{ user_info['profile_pic'] }}" class="composer-avatar"/>
+                    {% else %}
+                        <div class="composer-avatar-placeholder">👤</div>
+                    {% endif %}
+                    <h3>What's happening?</h3>
+                </div>
+                <form action="/add-tweet" method="post" enctype="multipart/form-data">
+                    <textarea
+                        name="content"
+                        maxlength="280"
+                        rows="3"
+                        placeholder="Share your thoughts..."
+                        required
+                        id="tweet-content"
+                        class="composer-textarea"
+                    ></textarea>
+                    <div class="composer-footer">
+                        <div class="composer-attach">
+                            <label class="attach-label" for="tweet-image">
+                                 Add Image
+                            </label>
+                            <input type="file" id="tweet-image" name="file" accept=".jpg,.jpeg,.png" class="file-input-hidden"/>
+                            <span id="image-name" class="image-name"></span>
+                        </div>
+                        <div class="composer-right">
+                            <span class="char-count" id="char-count">280</span>
+                            <button type="submit" class="btn-tweet">Tweet</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="feed-divider">
+                <span>Timeline</span>
+            </div>
+
+            <!-- TWEETS FEED -->
+            {% if tweets %}
+                {% for tweet in tweets %}
+                <div class="tweet-card">
+
+                    <!-- Retweet Banner (Task 17) -->
+                    {% if tweet['is_retweet'] %}
+                    <div class="retweet-banner">
+                        <span class="retweet-icon">Retweet</span>
+                        <a href="/profile/{{ tweet['retweeted_by'] }}" class="retweet-by-link">
+                            @{{ tweet['retweeted_by'] }}
+                        </a>
+                        <span> retweeted</span>
+                    </div>
+                    {% endif %}
+
+                    <div class="tweet-body">
+                        <!-- Profile Picture (Task 18) -->
+                        <div class="tweet-avatar-col">
+                            {% if tweet['profile_pic'] %}
+                                <a href="/profile/{{ tweet['username'] }}">
+                                    <img src="{{ tweet['profile_pic'] }}" class="tweet-avatar"/>
+                                </a>
+                            {% else %}
+                                <a href="/profile/{{ tweet['username'] }}">
+                                    <div class="tweet-avatar-placeholder">👤</div>
+                                </a>
+                            {% endif %}
+                        </div>
+
+                        <div class="tweet-content-col">
+                            <!-- Tweet Header -->
+                            <div class="tweet-header">
+                                <a href="/profile/{{ tweet['username'] }}" class="tweet-username">
+                                    @{{ tweet['username'] }}
+                                </a>
+                                <span class="tweet-time">
+                                    {{ tweet['timestamp'].strftime('%d %b %Y, %H:%M') }}
+                                </span>
+                            </div>
+
+                            <!-- Tweet Text -->
+                            <p class="tweet-text">{{ tweet['content'] }}</p>
+
+                            <!-- Tweet Image -->
+                            {% if tweet.get('image_url') and tweet['image_url'] != '' %}
+                                <img src="{{ tweet['image_url'] }}" class="tweet-image"/>
+                            {% endif %}
+
+                            <!-- Tweet Actions -->
+                            <div class="tweet-actions">
+                                {% if tweet['is_own'] and not tweet['is_retweet'] %}
+                                    <a href="/edit-tweet/{{ tweet['id_str'] }}" class="action-btn action-edit">
+                                         Edit
+                                    </a>
+                                    <form action="/delete-tweet/{{ tweet['id_str'] }}" method="post"
+                                          style="display:inline;"
+                                          onsubmit="return confirm('Delete this tweet?')">
+                                        <button class="action-btn action-delete">Delete</button>
+                                    </form>
+                                {% endif %}
+                                {% if not tweet['is_own'] and not tweet['is_retweet'] %}
+                                    <form action="/retweet/{{ tweet['id_str'] }}" method="post" style="display:inline;">
+                                        <button class="action-btn action-retweet">Retweet</button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-feed">
+                    <p class="empty-icon"></p>
+                    <p class="empty-title">Your feed is empty</p>
+                    <p class="empty-sub">Follow some users or post your first tweet!</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- RIGHT SIDEBAR -->
+        <div class="sidebar-right">
+            <div class="widget">
+                <h4 class="widget-title">Quick Search</h4>
+                <form action="/search" method="get">
+                    <input type="hidden" name="type" value="users"/>
+                    <input type="text" name="q" placeholder="Find users..."
+                           class="widget-search-input"/>
+                    <button type="submit" class="widget-search-btn">Search</button>
+                </form>
+            </div>
+
+            <div class="widget">
+                <h4 class="widget-title">Your Stats</h4>
+                <div class="stat-row">
+                    <span class="stat-label">Following</span>
+                    <span class="stat-value">{{ user_info.get('following', [])|length }}</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Tweets</span>
+                    <span class="stat-value">{{ user_info.get('tweet_ids', [])|length }}</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    {% endif %}
+
+    <script>
+        // Character counter
+        const textarea = document.getElementById('tweet-content');
+        const counter = document.getElementById('char-count');
+        if(textarea && counter) {
+            textarea.addEventListener('input', function() {
+                const remaining = 280 - textarea.value.length;
+                counter.textContent = remaining;
+                counter.style.color = remaining < 20 ? '#e0245e' : '#657786';
+            });
+        }
+
+        // Show selected image name
+        const imageInput = document.getElementById('tweet-image');
+        const imageName = document.getElementById('image-name');
+        if(imageInput && imageName) {
+            imageInput.addEventListener('change', function() {
+                if(imageInput.files.length > 0) {
+                    imageName.textContent = '📎 ' + imageInput.files[0].name;
+                } else {
+                    imageName.textContent = '';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

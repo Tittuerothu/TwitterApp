@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>@{{ profile_user['username'] }} - TwitterClone</title>
+    <link type="text/css" href="{{ url_for('static', path='/styles.css') }}" rel="stylesheet"/>
+    <script type="module" src="{{ url_for('static', path='/firebase-login.js') }}"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <span class="navbar-logo"></span>
+            <span class="navbar-title">TwitterClone</span>
+        </div>
+        <div class="navbar-links">
+            <a href="/" class="nav-link"> Home</a>
+            <a href="/search" class="nav-link">Search</a>
+            <a href="/profile/{{ user_info['username'] }}" class="nav-link">
+                {% if user_info['profile_pic'] %}
+                    <img src="{{ user_info['profile_pic'] }}" class="nav-avatar"/>
+                {% else %}{% endif %}
+                @{{ user_info['username'] }}
+            </a>
+            <button id="sign-out" class="btn-signout">Sign Out</button>
+        </div>
+    </nav>
+
+    <div id="login-box" hidden="true">
+        <input type="email" id="email"/>
+        <input type="password" id="password"/>
+        <button id="login"></button>
+        <button id="sign-up"></button>
+    </div>
+
+    <div class="profile-page">
+
+        <!-- Profile Banner -->
+        <div class="profile-banner">
+            <div class="profile-banner-content">
+                {% if profile_user['profile_pic'] %}
+                    <img src="{{ profile_user['profile_pic'] }}" class="profile-avatar-large"/>
+                {% else %}
+                    <div class="profile-avatar-large-placeholder"></div>
+                {% endif %}
+
+                <div class="profile-details">
+                    <h2 class="profile-name">@{{ profile_user['username'] }}</h2>
+
+                    {% if profile_user['bio'] %}
+                        <p class="profile-bio-text">{{ profile_user['bio'] }}</p>
+                    {% else %}
+                        <p class="profile-bio-text empty-bio">No bio yet.</p>
+                    {% endif %}
+
+                    <div class="profile-stats">
+                        <div class="profile-stat">
+                            <span class="profile-stat-num">{{ profile_user.get('tweet_ids', [])|length }}</span>
+                            <span class="profile-stat-label">Tweets</span>
+                        </div>
+                        <div class="profile-stat">
+                            <span class="profile-stat-num">{{ profile_user.get('following', [])|length }}</span>
+                            <span class="profile-stat-label">Following</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    {% if is_own_profile %}
+                        <a href="/edit-bio" class="btn-edit-profile"> Edit Bio</a>
+                    {% elif is_following %}
+                        <form action="/unfollow/{{ profile_user['username'] }}" method="post">
+                            <button class="btn-unfollow">Unfollow</button>
+                        </form>
+                    {% else %}
+                        <form action="/follow/{{ profile_user['username'] }}" method="post">
+                            <button class="btn-follow">Follow</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Tweets Section -->
+        <div class="profile-tweets">
+            <h3 class="profile-tweets-title">Tweets & Retweets</h3>
+
+            {% if tweets %}
+                {% for tweet in tweets %}
+                <div class="tweet-card">
+
+                    <!-- Retweet Banner (Task 17) -->
+                    {% if tweet.get('is_retweet') %}
+                    <div class="retweet-banner">
+                        <span class="retweet-icon">Retweet</span>
+                        <span class="retweet-by-link">@{{ tweet['retweeted_by'] }}</span>
+                        <span> retweeted</span>
+                    </div>
+                    {% endif %}
+
+                    <div class="tweet-body">
+                        <!-- Profile Picture (Task 18) -->
+                        <div class="tweet-avatar-col">
+                            {% if tweet.get('profile_pic') %}
+                                <img src="{{ tweet['profile_pic'] }}" class="tweet-avatar"/>
+                            {% else %}
+                                <div class="tweet-avatar-placeholder"></div>
+                            {% endif %}
+                        </div>
+
+                        <div class="tweet-content-col">
+                            <div class="tweet-header">
+                                <span class="tweet-username">
+                                    @{{ tweet.get('username', profile_user['username']) }}
+                                </span>
+                                <span class="tweet-time">
+                                    {{ tweet['timestamp'].strftime('%d %b %Y, %H:%M') }}
+                                </span>
+                            </div>
+
+                            <p class="tweet-text">{{ tweet['content'] }}</p>
+
+                            {% if tweet.get('image_url') and tweet['image_url'] != '' %}
+                                <img src="{{ tweet['image_url'] }}" class="tweet-image"/>
+                            {% endif %}
+
+                            <div class="tweet-actions">
+                                {% if tweet['is_own'] and not tweet.get('is_retweet') %}
+                                    <a href="/edit-tweet/{{ tweet['id_str'] }}" class="action-btn action-edit">Edit</a>
+                                    <form action="/delete-tweet/{{ tweet['id_str'] }}" method="post"
+                                          style="display:inline;"
+                                          onsubmit="return confirm('Delete this tweet?')">
+                                        <button class="action-btn action-delete"> Delete</button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-feed">
+                    <p class="empty-icon"></p>
+                    <p class="empty-title">No tweets yet</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>

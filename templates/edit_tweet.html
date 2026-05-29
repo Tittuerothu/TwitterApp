@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Edit Tweet - TwitterClone</title>
+    <link type="text/css" href="{{ url_for('static', path='/styles.css') }}" rel="stylesheet"/>
+    <script type="module" src="{{ url_for('static', path='/firebase-login.js') }}"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <span class="navbar-logo"></span>
+            <span class="navbar-title">TwitterClone</span>
+        </div>
+        <div class="navbar-links">
+            <a href="/" class="nav-link"> Home</a>
+            <a href="/profile/{{ user_info['username'] }}" class="nav-link">👤 Profile</a>
+            <button id="sign-out" class="btn-signout">Sign Out</button>
+        </div>
+    </nav>
+
+    <div id="login-box" hidden="true">
+        <input type="email" id="email"/>
+        <input type="password" id="password"/>
+        <button id="login"></button>
+        <button id="sign-up"></button>
+    </div>
+
+    <div class="edit-container">
+        <h2> Edit Tweet</h2>
+        <p>Make changes to your tweet below</p>
+
+        {% if error_message %}
+            <div class="error-message">{{ error_message }}</div>
+        {% endif %}
+
+        <form action="/edit-tweet/{{ tweet_id }}" method="post" enctype="multipart/form-data">
+
+            <textarea
+                name="content"
+                maxlength="280"
+                rows="4"
+                required
+                class="form-textarea"
+                id="tweet-content"
+            >{{ tweet['content'] }}</textarea>
+
+            {% if tweet.get('image_url') and tweet['image_url'] != '' %}
+            <div style="margin-bottom:16px;">
+                <p style="font-size:13px; color:#657786; margin-bottom:8px;">Current image:</p>
+                <img src="{{ tweet['image_url'] }}" style="width:100%; max-height:200px; object-fit:cover; border-radius:12px; border:1px solid #e1e8ed;"/>
+                <label style="display:flex; align-items:center; gap:8px; margin-top:10px; font-size:14px; color:#e0245e; cursor:pointer;">
+                    <input type="checkbox" name="remove_image" value="yes"/>
+                    Remove current image
+                </label>
+            </div>
+            {% endif %}
+
+            <div style="margin-bottom:16px;">
+                <label style="font-size:13px; color:#657786; display:block; margin-bottom:6px;">
+                     Change image (JPG/PNG):
+                </label>
+                <input type="file" name="file" accept=".jpg,.jpeg,.png"
+                       style="font-size:14px; color:#657786;"/>
+            </div>
+
+            <div class="form-footer">
+                <a href="/" class="btn-cancel">Cancel</a>
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <span class="char-count" id="char-count">
+                        {{ 280 - tweet['content']|length }}
+                    </span>
+                    <button type="submit" class="btn-save">Save Changes</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const textarea = document.getElementById('tweet-content');
+        const counter = document.getElementById('char-count');
+        if(textarea && counter) {
+            textarea.addEventListener('input', function() {
+                const remaining = 280 - textarea.value.length;
+                counter.textContent = remaining;
+                counter.style.color = remaining < 20 ? '#e0245e' : '#657786';
+            });
+        }
+    </script>
+</body>
+</html>

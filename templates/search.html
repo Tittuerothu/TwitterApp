@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Search - TwitterClone</title>
+    <link type="text/css" href="{{ url_for('static', path='/styles.css') }}" rel="stylesheet"/>
+    <script type="module" src="{{ url_for('static', path='/firebase-login.js') }}"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <span class="navbar-title">TwitterClone</span>
+        </div>
+        <div class="navbar-links">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/search" class="nav-link active">Search</a>
+            <a href="/profile/{{ user_info['username'] }}" class="nav-link">
+                {% if user_info['profile_pic'] %}
+                    <img src="{{ user_info['profile_pic'] }}" class="nav-avatar"/>
+                {% else %}
+                    <span>Profile</span>
+                {% endif %}
+                @{{ user_info['username'] }}
+            </a>
+            <button id="sign-out" class="btn-signout">Sign Out</button>
+        </div>
+    </nav>
+
+    <div id="login-box" hidden="true">
+        <input type="email" id="email"/>
+        <input type="password" id="password"/>
+        <button id="login"></button>
+        <button id="sign-up"></button>
+    </div>
+
+    <div class="search-page">
+        <div class="search-container">
+
+            <h2 class="search-title">Search</h2>
+
+            <!-- Search Tabs -->
+            <div class="search-tabs">
+                <a href="/search?type=users&q={{ query }}"
+                   class="search-tab {% if search_type == 'users' %}active{% endif %}">
+                    Users
+                </a>
+                <a href="/search?type=tweets&q={{ query }}"
+                   class="search-tab {% if search_type == 'tweets' %}active{% endif %}">
+                    Tweets
+                </a>
+            </div>
+
+            <!-- Search Form -->
+            <form action="/search" method="get" class="search-form">
+                <input type="hidden" name="type" value="{{ search_type }}"/>
+                <div class="search-input-row">
+                    <input
+                        type="text"
+                        name="q"
+                        value="{{ query }}"
+                        placeholder="{% if search_type == 'users' %}Search usernames...{% else %}Search tweets...{% endif %}"
+                        class="search-input"
+                        autofocus
+                    />
+                    <button type="submit" class="search-btn">Search</button>
+                </div>
+            </form>
+
+            <!-- User Results -->
+            {% if search_type == 'users' %}
+                {% if user_results %}
+                    <div class="search-results">
+                        {% for u in user_results %}
+                        <div class="search-result-card">
+                            {% if u['profile_pic'] %}
+                                <img src="{{ u['profile_pic'] }}" class="tweet-avatar"/>
+                            {% else %}
+                                <div class="tweet-avatar-placeholder">?</div>
+                            {% endif %}
+                            <div class="search-result-info">
+                                <strong class="search-result-username">@{{ u['username'] }}</strong>
+                                {% if u.get('bio') %}
+                                    <p class="search-result-bio">{{ u['bio'] }}</p>
+                                {% endif %}
+                            </div>
+                            <a href="/profile/{{ u['username'] }}" class="btn-view-profile">
+                                View Profile
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% elif query %}
+                    <div class="empty-feed">
+                        <p class="empty-title">No users found for "{{ query }}"</p>
+                    </div>
+                {% endif %}
+            {% endif %}
+
+            <!-- Tweet Results -->
+            {% if search_type == 'tweets' %}
+                {% if tweet_results %}
+                    <div class="search-results">
+                        {% for tweet in tweet_results %}
+                        <div class="tweet-card">
+                            <div class="tweet-body">
+                                <div class="tweet-avatar-col">
+                                    <div class="tweet-avatar-placeholder">?</div>
+                                </div>
+                                <div class="tweet-content-col">
+                                    <div class="tweet-header">
+                                        <a href="/profile/{{ tweet['username'] }}" class="tweet-username">
+                                            @{{ tweet['username'] }}
+                                        </a>
+                                        <span class="tweet-time">
+                                            {{ tweet['timestamp'].strftime('%d %b %Y, %H:%M') }}
+                                        </span>
+                                    </div>
+                                    <p class="tweet-text">{{ tweet['content'] }}</p>
+                                    {% if tweet.get('image_url') and tweet['image_url'] != '' %}
+                                        <img src="{{ tweet['image_url'] }}" class="tweet-image"/>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% elif query %}
+                    <div class="empty-feed">
+                        <p class="empty-title">No tweets found for "{{ query }}"</p>
+                    </div>
+                {% endif %}
+            {% endif %}
+
+        </div>
+    </div>
+
+</body>
+</html>
